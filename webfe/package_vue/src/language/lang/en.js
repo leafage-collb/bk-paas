@@ -3241,4 +3241,22 @@ export default {
   预热: 'Prewarm count',
   '模板不存在或已下线，请返回列表查看可用模板。':
     'This template is unavailable or has been removed. Return to the list to view available templates.',
+  域名验证: 'Verify domain',
+  用于验证此域名的归属权: 'Used to verify ownership of this domain',
+  清理校验文件: 'Clean up verification files',
+  '域名尚未生效，请稍后刷新页面': 'The domain is not active yet. Refresh the page in a moment.',
+  上传文件: 'Upload file',
+  '支持 .txt 文件': 'Supports .txt files',
+  '支持扩展名：.txt': 'Supported extension: .txt',
+  上传失败: 'Upload failed',
+  已上传文件: 'Uploaded files',
+  域名不可用: 'Domain unavailable',
+  '请上传太湖平台提供的认证 TXT 文件，完成域名归属权验证后即可接入太湖服务。':
+    'Upload the authentication TXT file provided by the Taihu platform. After domain ownership is verified, you can access Taihu services.',
+  '文件名只能包含字母、数字和 -._~，须以 .txt 结尾，访问路径最长 128 个字符。':
+    'Use only letters, numbers, and -._~ in the file name. It must end in .txt, and the path can be up to 128 characters.',
+  '校验文件不能为空。': 'The verification file cannot be empty.',
+  '校验文件不能超过 4096 字节。': 'The verification file cannot exceed 4096 bytes.',
+  '确定删除校验文件？': 'Delete this verification file?',
+  '删除后，依赖该文件的第三方域名校验可能失败。': 'Third-party domain verification that uses this file may fail after deletion.',
 };
