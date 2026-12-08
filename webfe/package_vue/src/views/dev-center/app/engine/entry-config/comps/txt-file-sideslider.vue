@@ -31,11 +31,10 @@
             <i class="paasng-icon paasng-upload-2 mr5" />
             {{ $t('上传文件') }}
           </bk-button>
-          <span class="hint">{{ $t('支持扩展名：.txt') }}</span>
+          <span class="hint">{{ $t('支持扩展名：.txt、无后缀、.html') }}</span>
           <input
             ref="fileInput"
             type="file"
-            accept=".txt,text/plain"
             hidden
             @change="handleFileChange"
           />
@@ -61,24 +60,17 @@
             >
               {{ uploadItem.name }}
             </span>
-            <template v-if="uploadItem.status === 'fail'">
-              <span
-                class="fail-text mr10"
-                :title="uploadFailText"
-              >
-                {{ uploadFailText }}
-              </span>
-              <bk-button
-                text
-                theme="primary"
-                class="fail-remove"
-                :title="$t('删除')"
-                :aria-label="$t('删除')"
-                @click="clearUploadItem"
-              >
-                <i class="paasng-icon paasng-delete" aria-hidden="true" />
-              </bk-button>
-            </template>
+            <bk-button
+              v-if="uploadItem.status === 'fail'"
+              text
+              theme="primary"
+              class="fail-remove"
+              :title="$t('删除')"
+              :aria-label="$t('删除')"
+              @click="clearUploadItem"
+            >
+              <i class="paasng-icon paasng-delete" aria-hidden="true" />
+            </bk-button>
           </div>
           <div
             v-if="uploadItem.status !== 'success'"
@@ -89,6 +81,12 @@
               :style="{ width: `${uploadItem.progress}%` }"
             />
           </div>
+          <p
+            v-if="uploadItem.status === 'fail'"
+            class="fail-text"
+          >
+            {{ uploadFailText }}
+          </p>
         </div>
       </section>
 
@@ -183,8 +181,8 @@
 import { copy } from '@/common/tools';
 
 const MAX_PATH_LENGTH = 128;
-const MAX_FILE_BYTES = 4096;
-const TXT_NAME_PATTERN = /^[A-Za-z0-9._~-]+\.txt$/;
+const MAX_FILE_BYTES = 1024;
+const FILE_NAME_PATTERN = /^(?:[A-Za-z0-9_~-]+|[A-Za-z0-9._~-]+\.(?:txt|html))$/i;
 
 export default {
   name: 'TxtFileSideslider',
@@ -312,19 +310,19 @@ export default {
 
       const name = file.name;
       const path = `/${name}`;
-      if (!TXT_NAME_PATTERN.test(name) || path.length > MAX_PATH_LENGTH) {
+      if (!FILE_NAME_PATTERN.test(name) || path.length > MAX_PATH_LENGTH) {
         this.failUpload(
           name,
-          this.$t('文件名只能包含字母、数字和 -._~，须以 .txt 结尾，访问路径最长 128 个字符。'),
+          this.$t('文件名只能包含字母、数字和 -._~，扩展名仅支持 .txt、.html 或无后缀，访问路径最长 128 个字符。'),
         );
         return;
       }
       if (file.size > MAX_FILE_BYTES) {
-        this.failUpload(name, this.$t('校验文件不能超过 4096 字节。'));
+        this.failUpload(name, this.$t('文件不能超过 1KB'));
         return;
       }
       if (file.size === 0) {
-        this.failUpload(name, this.$t('校验文件不能为空。'));
+        this.failUpload(name, this.$t('文件不能为空'));
         return;
       }
 
@@ -402,6 +400,8 @@ export default {
 
 .upload-status-main {
   gap: 4px;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .file-address {
@@ -447,13 +447,11 @@ export default {
   }
 
   .fail-text {
-    flex-shrink: 1;
-    min-width: 0;
-    overflow: hidden;
+    font-size: 12px;
+    margin: 6px 0 0;
     color: #ea3636;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    cursor: default;
+    line-height: 20px;
+    word-break: break-word;
   }
 
   .fail-remove {

@@ -3247,16 +3247,16 @@ export default {
   '域名尚未生效，请稍后刷新页面': 'The domain is not active yet. Refresh the page in a moment.',
   上传文件: 'Upload file',
   '支持 .txt 文件': 'Supports .txt files',
-  '支持扩展名：.txt': 'Supported extension: .txt',
+  '支持扩展名：.txt、无后缀、.html': 'Supported extensions: .txt, no extension, .html',
   上传失败: 'Upload failed',
   已上传文件: 'Uploaded files',
   域名不可用: 'Domain unavailable',
   '请上传太湖平台提供的认证 TXT 文件，完成域名归属权验证后即可接入太湖服务。':
     'Upload the authentication TXT file provided by the Taihu platform. After domain ownership is verified, you can access Taihu services.',
-  '文件名只能包含字母、数字和 -._~，须以 .txt 结尾，访问路径最长 128 个字符。':
-    'Use only letters, numbers, and -._~ in the file name. It must end in .txt, and the path can be up to 128 characters.',
-  '校验文件不能为空。': 'The verification file cannot be empty.',
-  '校验文件不能超过 4096 字节。': 'The verification file cannot exceed 4096 bytes.',
+  '文件名只能包含字母、数字和 -._~，扩展名仅支持 .txt、.html 或无后缀，访问路径最长 128 个字符。':
+    'Use only letters, numbers, and -._~ in the file name. The extension must be .txt, .html, or omitted, and the path can be up to 128 characters.',
+  文件不能为空: 'The file cannot be empty',
+  '文件不能超过 1KB': 'The file cannot exceed 1KB',
   '确定删除校验文件？': 'Delete this verification file?',
   '删除后，依赖该文件的第三方域名校验可能失败。': 'Third-party domain verification that uses this file may fail after deletion.',
 };
